@@ -219,7 +219,7 @@ run `mix precommit`, `mix docs`, `mix hex.build`, tag `v<version>` (docs use `so
 - `mix docs`, `credo` and `usage_rules` are dev/test-only deps; `mix docs` must run in dev (the default).
 - `dialyxir` is installed but unused in CI; expect possible unreviewed warnings if you run it.
 - Test file `phase5_loop_test.exs` is named after a development phase, not a feature; keep naming in mind when searching.
-- `.claude/settings.json` lists plugins including `claude-mem` and `elixir-scaffold`.
+- `.claude/settings.json` holds only a permission allowlist. Plugins are enabled per machine in the untracked `.claude/settings.local.json` (see CLAUDE.md "Plugin Setup").
 - README documents behavior users rely on (simulator config, `Slackbox.Test` helpers); keep it in sync with code.
 
 ## Code Search

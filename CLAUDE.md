@@ -6,14 +6,21 @@ Claude Code guidance for this repository. The canonical agent instructions live 
 
 ## Plugin Setup
 
-Run once after cloning (also listed in `.claude/settings.json`):
+The repo does not set plugins. The maintainer enables the Elixir set per machine, in the untracked
+`.claude/settings.local.json`:
 
 ```bash
-claude plugin install elixir@claude-code-elixir
+claude plugin marketplace add georgeguimaraes/claude-code-elixir
+for p in elixir-dev mix-format mix-credo mix-compile; do
+  claude plugin install "$p@claude-code-elixir" --scope local
+done
+```
+
+The workflow plugins the notes here refer to (`superpowers`, `code-review`) are per-user, not set by the repo:
+
+```bash
 claude plugin install superpowers@claude-plugins-official
 claude plugin install code-review@claude-plugins-official
-claude plugin install claude-mem@thedotmack
-claude plugin install elixir-scaffold
 ```
 
 ## Claude-specific notes
