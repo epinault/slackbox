@@ -219,7 +219,7 @@ run `mix precommit`, `mix docs`, `mix hex.build`, tag `v<version>` (docs use `so
 - `mix docs`, `credo` and `usage_rules` are dev/test-only deps; `mix docs` must run in dev (the default).
 - `dialyxir` is installed but unused in CI; expect possible unreviewed warnings if you run it.
 - Test file `phase5_loop_test.exs` is named after a development phase, not a feature; keep naming in mind when searching.
-- `.claude/settings.json` holds only a permission allowlist. Plugins are enabled per machine in the untracked `.claude/settings.local.json` (see CLAUDE.md "Plugin Setup").
+- `.claude/settings.json` holds only a permission allowlist. Plugins are enabled per machine in the untracked `.claude/settings.local.json` (see "Claude Code Plugin Setup" below).
 - README documents behavior users rely on (simulator config, `Slackbox.Test` helpers); keep it in sync with code.
 
 ## Code Search
@@ -245,6 +245,35 @@ run `mix precommit`, `mix docs`, `mix hex.build`, tag `v<version>` (docs use `so
 - `mix.exs` - deps, `precommit` alias, package, docs and usage_rules config
 - `CHANGELOG.md`, `README.md` - user-facing docs; `.github/workflows/ci.yml` - CI
 - `docs/superpowers/specs/2026-07-02-slackbox-design.md` - original design spec
+
+## Claude Code Plugin Setup
+
+The repo does not set plugins. The maintainer enables the Elixir set per machine, in the untracked
+`.claude/settings.local.json`:
+
+```bash
+claude plugin marketplace add georgeguimaraes/claude-code-elixir
+for p in elixir-dev mix-format mix-credo mix-compile; do
+  claude plugin install "$p@claude-code-elixir" --scope local
+done
+```
+
+The workflow plugins the notes here refer to (`superpowers`, `code-review`) are per-user, not set by the repo:
+
+```bash
+claude plugin install superpowers@claude-plugins-official
+claude plugin install code-review@claude-plugins-official
+```
+
+## Claude Code Notes
+
+- Run `mix precommit` before every commit; for anything touching docs or `mix.exs` package config also run `mix docs` and `mix hex.build`.
+- Use the `superpowers` skills for non-trivial work (brainstorming before new features, test-driven-development, verification-before-completion).
+  Past design material is in `docs/superpowers/`.
+- Use `/code-review` for review; it should not modify code.
+- Use the `update-dependencies` skill for dep bumps, then `mix usage_rules.sync`.
+- Never run `mix hex.publish` yourself; releases are a human step.
+- Keep AGENTS.md as the single source of truth; do not copy its content here.
 
 <!-- usage-rules-start -->
 <!-- usage_rules-start -->
