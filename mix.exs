@@ -18,6 +18,7 @@ defmodule Slackbox.MixProject do
         "A Swoosh-style Slack library — send Slack messages through one choke point with per-environment adapters, plus a fake Slack dev UI and test assertions.",
       package: package(),
       usage_rules: usage_rules(),
+      hex: hex(),
       name: "Slackbox",
       source_url: @source_url,
       homepage_url: @source_url,
@@ -44,6 +45,12 @@ defmodule Slackbox.MixProject do
 
   defp elixirc_paths(:test), do: ["lib", "test/support"]
   defp elixirc_paths(_), do: ["lib"]
+
+  # Supply-chain hardening: ignore Hex releases published less than 7 days ago
+  # during resolution (needs Hex >= 2.6.0). See "Dependency cooldown" in AGENTS.md.
+  defp hex do
+    [cooldown: "7d"]
+  end
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
