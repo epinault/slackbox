@@ -61,6 +61,7 @@ defmodule Slackbox.MixProject do
 
       # Code quality and documentation
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
+      {:mix_audit, "~> 2.1", only: [:dev, :test], runtime: false},
       {:ex_doc, "~> 0.34", only: :dev, runtime: false},
       {:usage_rules, "~> 1.2", only: :dev, runtime: false},
 
