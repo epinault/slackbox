@@ -221,6 +221,10 @@ run `mix precommit`, `mix docs`, `mix hex.build`, tag `v<version>` (docs use `so
 - Test file `phase5_loop_test.exs` is named after a development phase, not a feature; keep naming in mind when searching.
 - `.claude/settings.json` holds only a permission allowlist. Plugins are enabled per machine in the untracked `.claude/settings.local.json` (see "Claude Code Plugin Setup" below).
 - README documents behavior users rely on (simulator config, `Slackbox.Test` helpers); keep it in sync with code.
+- Dependency cooldown: `mix.exs` sets `hex: [cooldown: "7d"]` (needs Hex >= 2.6.0; CI runs `mix local.hex --force` first because
+  older Hex silently ignores it). `mix deps.get` (for unlocked deps) and `mix deps.update` skip Hex releases published less than
+  7 days ago; installs from the existing `mix.lock` are unaffected, and a locked release with a security advisory lifts it. It only
+  affects this repo, not downstream users. Escape hatch for an urgent fix: `HEX_COOLDOWN=0d mix deps.update <pkg>`.
 
 ## Code Search
 
